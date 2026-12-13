@@ -179,6 +179,24 @@
   var qType = new URLSearchParams(location.search).get('type');
   if (typeSelect && qType && typeSelect.querySelector('option[value="' + qType + '"]')) typeSelect.value = qType;
 
+  // Contact: adjust the message prompt to the enquiry type
+  var prompts = {
+    advisory: ['Where is the business, and where is it heading?', 'A new market, the next stage of growth, a decision you keep coming back to…'],
+    speaking: ['Tell me about your event.', 'Who’s in the room, and what do you hope they’ll walk away with?'],
+    media: ['What’s the story?', 'Your publication, the angle and your deadline…'],
+    book: ['What would you like to know?', 'A signed copy, a book club, a question about the story…'],
+    other: ['What’s on your mind?', 'A little about you and what you have in mind…']
+  };
+  var msgField = document.getElementById('c-msg');
+  var msgLabel = document.querySelector('label[for="c-msg"]');
+  var syncPrompt = function () {
+    var p = typeSelect && prompts[typeSelect.value];
+    if (!p || !msgField || !msgLabel) return;
+    msgLabel.textContent = p[0];
+    msgField.placeholder = p[1];
+  };
+  if (typeSelect && msgField) { typeSelect.addEventListener('change', syncPrompt); syncPrompt(); }
+
   document.querySelectorAll('.newsletter').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
