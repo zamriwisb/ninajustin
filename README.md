@@ -59,7 +59,7 @@ python3 ../scripts/check.py           # links, ≥3 images per detail page, ≤3
 
 ## Content still needed from the client
 
-Marked on the site with dashed “Draft copy” / “To supply” tags:
+Marked on the site with dashed “To supply” tags:
 
 - More personal photography (the only portraits are inside brand mockups)
 - Podcast title, episodes, audio/embeds, platform links. Link for the guest episode on *The Becoming Years* and any other guest appearances
