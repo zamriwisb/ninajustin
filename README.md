@@ -6,11 +6,11 @@ Static, clickable prototype for client review. Plain HTML, CSS and vanilla JS. N
 
 ```bash
 cd site
-python3 -m http.server 8000
-# open http://localhost:8000
+npx serve .
+# open http://localhost:3000
 ```
 
-Use a local server, not `file://`. Page transitions, YouTube embeds and the saved cookie choice only work over http.
+Internal links are extensionless (`about`, not `about.html`), the same clean URLs GitHub Pages serves. `npx serve` resolves them; `python3 -m http.server` does not. Use a local server, not `file://`. Page transitions, YouTube embeds and the saved cookie choice only work over http.
 
 ## Publish on GitHub Pages
 
