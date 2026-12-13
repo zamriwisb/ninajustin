@@ -112,7 +112,7 @@
   });
 
   /* ---------- Click-to-load embeds (YouTube, map) ---------- */
-  function loadEmbed(box) {
+  function loadEmbed(box, clicked) {
     var src = box.getAttribute('data-embed-src');
     if (!src) {
       var note = box.querySelector('.embed__note') || document.createElement('div');
@@ -122,7 +122,8 @@
       return;
     }
     var f = document.createElement('iframe');
-    f.src = src;
+    // Autoplay only when the visitor clicked play, never on page load
+    f.src = clicked ? src + (src.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1' : src;
     f.title = box.getAttribute('data-embed-title') || 'Embedded media';
     f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.loading = 'lazy';
@@ -131,7 +132,7 @@
   }
   document.querySelectorAll('[data-embed-src]').forEach(function (box) {
     var btn = box.querySelector('.embed__btn');
-    if (btn) btn.addEventListener('click', function () { loadEmbed(box); });
+    if (btn) btn.addEventListener('click', function () { loadEmbed(box, true); });
     var c = readConsent();
     if (c && c.media && box.getAttribute('data-embed-src')) loadEmbed(box);
   });
