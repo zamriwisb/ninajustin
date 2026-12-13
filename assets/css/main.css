@@ -223,7 +223,7 @@ a:hover .more, .more:hover { gap: .9em; }
 
 @media (max-width: 860px) {
   .hero__text, .hero__media { grid-column: 1 / -1; }
-  .hero__media { order: -1; max-width: 460px; }
+  .hero__media { max-width: 460px; }
   .hero__blob { right: -18%; }
 }
 
@@ -544,6 +544,15 @@ a.card--play:hover .frame::after { transform: scale(1.08); }
   transform: translateY(20px); opacity: 0; visibility: hidden; transition: all .4s var(--ease);
 }
 .cookie.is-open { transform: none; opacity: 1; visibility: visible; }
+@media (max-width: 640px) {
+  /* Slim bottom bar so the hero stays visible on phones */
+  .cookie { left: 0; right: 0; bottom: 0; width: 100%; border-radius: 12px 12px 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); max-height: 80vh; overflow-y: auto; }
+  .cookie h2 { display: none; }
+  .cookie p { font-size: 13px; line-height: 1.45; margin-bottom: 10px; }
+  .cookie__actions { flex-wrap: nowrap; gap: 6px; }
+  .cookie__actions button { padding: 9px 10px; font-size: 12.5px; }
+  .cookie:not(.show-prefs) .cookie__save { display: none; }
+}
 .cookie h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 0 0 8px; }
 .cookie p { font-size: 14px; margin: 0 0 16px; color: var(--muted); }
 .cookie p a { text-decoration: underline; color: var(--black); }

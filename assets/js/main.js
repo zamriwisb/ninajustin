@@ -111,7 +111,7 @@
     b.addEventListener('click', function (e) { e.preventDefault(); openBanner(true); });
   });
 
-  /* ---------- Click-to-load embeds (YouTube, map) ---------- */
+  /* ---------- Click-to-load embeds (YouTube) ---------- */
   function loadEmbed(box, clicked) {
     var src = box.getAttribute('data-embed-src');
     if (!src) {
