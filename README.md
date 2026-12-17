@@ -44,8 +44,8 @@ python3 ../scripts/check.py           # links, ≥3 images per detail page, ≤3
 
 ## Brand
 
-- Brand palette only: blue `#106FF5`, black `#241F21`, white `#FFFFFF` (from the brand identity sheet). Greys and soft blues are tints of these three, defined in `:root` in `assets/css/main.css`.
-- Playfair Display + Montserrat 500 as a stand-in for **Gotham Medium**. Drop licensed `Gotham-Medium.woff2` into `assets/fonts/` and uncomment the `@font-face` at the top of `main.css`.
+- Brand palette only: blue `#106FF5`, black `#241F21`, white `#FFFFFF`, as printed in NAJ Brand Guidelines ver1.26 (client decision, Dec 2026; the supplied logo PNGs are `#0045FF`, so the site uses the SVG logos instead). Greys and soft blues are tints of these three, defined in `:root` in `assets/css/main.css`.
+- Type per NAJ Brand Guidelines ver1.26: **Playfair Display Medium** (primary, all serif at 500) + **Gotham Book** (secondary; Montserrat stands in until licensed files arrive). Drop licensed `Gotham-Medium.woff2` into `assets/fonts/` and uncomment the `@font-face` at the top of `main.css`.
 - For production, self-host fonts instead of loading Google Fonts (EU/GDPR).
 
 ## Filled from public sources (Instagram @nina.aziz.justin, YouTube, ninajustin.com)
@@ -61,7 +61,6 @@ python3 ../scripts/check.py           # links, ≥3 images per detail page, ≤3
 
 Marked on the site with dashed “To supply” tags:
 
-- More personal photography (the only portraits are inside brand mockups)
 - Podcast title, episodes, audio/embeds, platform links. Link for the guest episode on *The Becoming Years* and any other guest appearances
 - Articles and interviews for Ideas & Perspectives
 - Readers' OK to be named (Regina Larko, Sarah Rose Lapham, Natalia Mouawad), plus press reviews if any. Non-Amazon retailer links for *The Home Within*. Publisher and formats

@@ -26,7 +26,7 @@
     toggle.addEventListener('click', function () {
       var open = document.body.classList.toggle('menu-open');
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.querySelector('.menu-toggle__text').textContent = open ? 'Close' : 'Menu';
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && document.body.classList.contains('menu-open')) toggle.click();
